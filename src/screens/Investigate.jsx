@@ -2,27 +2,11 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import Icon from '../components/Icon.jsx'
 import MessageCard from '../components/MessageCard.jsx'
 import { BackLink } from '../components/AppShell.jsx'
-import { Button, Card, Chip, Reveal } from '../components/UI.jsx'
-import {
-  Breather,
-  JourneyRail,
-  LessonCard,
-  ReflectionForm,
-  SignalCard,
-} from '../components/Journey.jsx'
-import { ResourceList } from '../components/Decide.jsx'
-import {
-  ClaimCard,
-  EvidenceChecklist,
-  InvestigationQuestions,
-  PreviousAnswersCard,
-  ReflectionCard,
-  SectionMark,
-  WhatWeNoticed,
-  WhereToCheck,
-} from '../components/Investigation.jsx'
-import { buildInvestigation } from '../lib/investigation.js'
+import { Button, Card, Chip } from '../components/UI.jsx'
+import { Breather, JourneyRail, LessonCard, ReflectionForm } from '../components/Journey.jsx'
+import { ClaimCard, WonderCard } from '../components/Investigation.jsx'
 import { buildGuidance, guidanceFromChallenge } from '../lib/guidance.js'
+import { buildWonderQuestions } from '../lib/wonder.js'
 import { getChallenge } from '../data/challenges.js'
 import { getSkill } from '../data/skills.js'
 import { analyseMessage, OWN_LESSON } from '../lib/analyze.js'
@@ -86,13 +70,11 @@ export default function Investigate({ mode, id }) {
 
   const [step, setStep] = useState('pause')
   const [answers, setAnswers] = useState({})
-  const [outcome, setOutcome] = useState(null)
   const headingRef = useRef(null)
 
   useEffect(() => {
     setStep('pause')
     setAnswers({})
-    setOutcome(null)
   }, [id, mode])
 
   useEffect(() => {
@@ -112,16 +94,12 @@ export default function Investigate({ mode, id }) {
     [subject],
   )
 
-  const investigation = useMemo(
+  const wonder = useMemo(
     () =>
       !subject
         ? null
-        : buildInvestigation({
-            text: subject.post.text,
-            signals: subject.signals || [],
-            answers,
-          }),
-    [subject, answers],
+        : buildWonderQuestions({ text: subject.post.text, signals: subject.signals || [] }),
+    [subject],
   )
 
   if (!subject) {
@@ -143,11 +121,6 @@ export default function Investigate({ mode, id }) {
       </section>
     )
   }
-
-  // "What we noticed" only appears when there is something to notice, so the
-  // numbering has to close the gap rather than start at 2.
-  const hasNoticed = (investigation?.signals.length || 0) > 0
-  const sectionNo = (i) => (hasNoticed ? i + 1 : i)
 
   const railStep = step === 'done' ? 'understand' : step
   const answeredCount = countAnswered(answers)
@@ -227,65 +200,16 @@ export default function Investigate({ mode, id }) {
             <div className="stack" style={{ '--flow': 'var(--s-3)' }}>
               <p className="eyebrow">Step three — Investigate</p>
               <h1 ref={headingRef} tabIndex={-1}>
-                Let&rsquo;s break this down together
+                Think before you decide
               </h1>
               <p className="creed">
                 This app helps you think critically — not tell you what to believe.
               </p>
             </div>
 
-            <ClaimCard text={subject.post.text} claim={investigation.claim} />
+            <ClaimCard text={subject.post.text} />
 
-            <PreviousAnswersCard recap={investigation.recap} />
-
-            {investigation.signals.length > 0 && (
-              <section className="stack" style={{ '--flow': 'var(--s-4)' }}>
-                <SectionMark
-                  number={sectionNo(0)}
-                  title="What we noticed"
-                  sub="Observations about the wording. Open any that interest you — none of them is a verdict."
-                />
-                <WhatWeNoticed signals={investigation.signals} />
-              </section>
-            )}
-
-            <section className="stack" style={{ '--flow': 'var(--s-4)' }}>
-              <SectionMark
-                number={sectionNo(1)}
-                title="Questions worth asking"
-                sub="Built from your claim and the type you chose. There are no answers waiting behind them."
-              />
-              <InvestigationQuestions questions={investigation.questions} />
-            </section>
-
-            <section className="stack" style={{ '--flow': 'var(--s-4)' }}>
-              <SectionMark
-                number={sectionNo(2)}
-                title="Evidence to look for"
-                sub="Starting with what you said would convince you."
-              />
-              <EvidenceChecklist items={investigation.evidence} />
-            </section>
-
-            <section className="stack" style={{ '--flow': 'var(--s-4)' }}>
-              <SectionMark
-                number={sectionNo(3)}
-                title="Where could you verify this?"
-                sub="Categories to begin with. The looking is yours to do."
-              />
-              <WhereToCheck categories={investigation.whereToCheck}>
-                <details className="card card--tight">
-                  <summary className="small" style={{ fontWeight: 620 }}>
-                    Specific places to start
-                  </summary>
-                  <div style={{ marginTop: 'var(--s-4)' }}>
-                    <ResourceList ids={subject.resources} title="" />
-                  </div>
-                </details>
-              </WhereToCheck>
-            </section>
-
-            <ReflectionCard value={outcome} onChange={setOutcome} />
+            <WonderCard questions={wonder.questions} />
 
             <Button variant="primary" size="lg" block onClick={() => setStep('understand')} iconAfter="arrow">
               Continue to the learning moment
