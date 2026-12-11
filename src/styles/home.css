@@ -37,7 +37,7 @@
   color: var(--bg);
 }
 .ph-lead { font-size: 1.15rem; line-height: 1.55; color: var(--ink-2); max-width: 40ch; }
-.ph-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.ph-hero .chip { background: var(--surface); } .ph-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .ph-ghost { background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink); }
 
 .ph-hero__art { position: relative; display: grid; place-items: center; padding: 24px 0; }
@@ -67,7 +67,7 @@
   display: grid; grid-template-columns: repeat(3, 1fr);
   border-block: 1px solid var(--line); padding-block: 12px;
 }
-.rate__metrics span, .mcard__foot span { display: flex; flex-direction: column; gap: 2px; }
+.rate__metrics span, .mcard__foot > span:not(.ring) { display: flex; flex-direction: column; gap: 2px; }
 .rate__metrics span + span { padding-left: 12px; border-left: 1px solid var(--line); }
 .rate__metrics small, .mcard__foot small { font-size: 0.74rem; color: var(--ink-3); }
 .rate__metrics b, .mcard__foot b { font-size: 0.95rem; color: var(--ink); }
@@ -90,7 +90,7 @@
   transform: rotate(-8deg);
 }
 .orb--bubble {
-  bottom: 74px; left: -44px;
+  top: -18px; left: -40px;
   display: flex; align-items: center; gap: 6px;
   padding: 10px 14px; border-radius: 16px 16px 16px 4px;
   background: linear-gradient(180deg, #ffffff, #e9f0fd);
