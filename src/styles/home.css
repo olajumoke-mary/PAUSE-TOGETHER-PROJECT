@@ -152,7 +152,7 @@
 }
 
 /* ---- Today + own message -------------------------------------------- */
-.ph-split { display: grid; gap: 16px; }
+.ph-split { display: grid; gap: 16px; } .ph-split > * { min-width: 0; }
 @media (min-width: 900px) { .ph-split { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); } }
 .today, .own {
   display: flex; flex-direction: column; gap: 14px;
