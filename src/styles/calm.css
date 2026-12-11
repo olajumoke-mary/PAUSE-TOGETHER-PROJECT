@@ -138,12 +138,12 @@ h1, h2, h3, .display { letter-spacing: -0.025em; font-weight: 700; }
 
 /* ---- Hero: centred headline, a fan of real forwards below ------------ */
 .hero__halo { display: none; }
-.hero { --t-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem); }
+.hero__grid { --t-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem); }
 .hero__grid { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: none !important; justify-items: center; text-align: center; row-gap: var(--s-8); }
 .hero__intro { max-width: 780px; align-items: center; }
 .hero__intro > .row { justify-content: center; }
-.hero .display { margin-inline: auto; max-width: 15ch !important; line-height: 1.02; }
-.hero .lead { margin-inline: auto; max-width: 54ch; }
+.hero__intro .display { margin-inline: auto; max-width: 15ch !important; line-height: 1.02; }
+.hero__intro .lead { margin-inline: auto; max-width: 54ch; }
 .hero__art, .hero__intro { grid-area: auto !important; width: 100%; }
 .hero__figure { background: none; border: 0; padding: 0; border-radius: 0; }
 
