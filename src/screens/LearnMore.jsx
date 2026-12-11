@@ -47,6 +47,18 @@ export default function LearnMore() {
         </div>
       </section>
 
+      <section className="section--tight shell">
+        <Card variant="sunken" className="stack">
+          <h3>What this app does not do</h3>
+          <p className="small" style={{ color: 'var(--ink-2)' }}>
+            It does not rule on whether any specific claim is true. What it can do is show you the
+            patterns a careful reader looks for, explain why each one matters, and hand the
+            checking back to you — because that is the skill that keeps working after you close
+            the app.
+          </p>
+        </Card>
+      </section>
+
       {groups.map((group, gi) =>
         group.items.length ? (
           <section className="section--tight shell" key={group.id}>
