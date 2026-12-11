@@ -1,0 +1,94 @@
+/* =========================================================================
+   Pause Together — Calm layer
+   A light, warm, flat finish on top of the other styles: no glows, no
+   gradients, a header that matches the page, and fewer pill shapes.
+   ========================================================================= */
+
+/* ---- Warm, flat tokens ------------------------------------------------ */
+:root {
+  --slate-25: #fdfcf9;
+  --slate-50: #f7f5f0;
+  --slate-100: #efebe3;
+  --slate-150: #e5e0d6;
+  --slate-200: #d5cfc3;
+  --bg: #f7f5f0;
+  --bg-tint: none;
+  --ink: #1d1b18;
+  --ink-2: #47433c;
+  --ink-3: #6e695f;
+  --ink-4: #9a948a;
+  --line: rgba(40, 34, 24, 0.09);
+  --line-strong: rgba(40, 34, 24, 0.16);
+  --chat-bg: #ece7dd;
+  --chat-bubble-ink: #1d1b18;
+  --chat-meta: #8a8378;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --r-2xl: 26px;
+  --shadow-xs: 0 1px 2px rgba(40, 34, 24, 0.05);
+  --shadow-sm: 0 1px 3px rgba(40, 34, 24, 0.05), 0 8px 18px -10px rgba(40, 34, 24, 0.14);
+  --shadow-md: 0 2px 6px rgba(40, 34, 24, 0.05), 0 18px 34px -16px rgba(40, 34, 24, 0.2);
+  --shadow-lg: 0 4px 10px rgba(40, 34, 24, 0.05), 0 34px 64px -24px rgba(40, 34, 24, 0.26);
+  --shadow-glow: none;
+  --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-text: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --t-display: clamp(2.1rem, 1.5rem + 2.6vw, 3.25rem);
+  --t-h1: clamp(1.75rem, 1.35rem + 1.6vw, 2.45rem);
+}
+:root[data-theme="dark"] {
+  --bg: #141311;
+  --bg-tint: none;
+  --surface: #1d1c19;
+  --surface-2: #22211d;
+  --surface-sunken: #100f0d;
+  --ink: #f3f0ea;
+  --ink-2: #d2cdc3;
+  --ink-3: #a39d92;
+  --ink-4: #7a756c;
+  --line: rgba(243, 240, 234, 0.09);
+  --line-strong: rgba(243, 240, 234, 0.18);
+  --chat-bg: #100f0d;
+  --chat-bubble: #26241f;
+  --shadow-glow: none;
+}
+
+/* ---- Buttons: flat, solid, slightly squarer --------------------------- */
+.btn { border-radius: 12px; }
+.btn:hover:not(:disabled) { transform: none; box-shadow: none; }
+.btn--primary { --btn-bg: var(--accent); box-shadow: none; }
+.btn--primary:hover:not(:disabled) { --btn-bg: var(--sky-600); box-shadow: none; }
+:root[data-theme="dark"] .btn--primary { --btn-bg: var(--sky-300); }
+:root[data-theme="dark"] .btn--primary:hover:not(:disabled) { --btn-bg: var(--sky-200); }
+
+/* ---- Header: same colour as the page, quiet tabs ---------------------- */
+.topbar { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.brand__mark { background: var(--accent); box-shadow: none; border-radius: 10px; }
+:root[data-theme="dark"] .brand__mark { background: var(--sky-500); }
+.navtabs { background: none; padding: 0; gap: 6px; }
+.navtabs__link { border-radius: 0; padding: 10px; font-size: var(--t-sm); font-weight: 550; }
+.navtabs__link[aria-current="page"] { background: none; box-shadow: inset 0 -2px 0 var(--accent); color: var(--ink); }
+.tabbar { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* ---- Tags instead of pills -------------------------------------------- */
+.chip { border-radius: 7px; font-weight: 600; }
+
+/* ---- Hero: no glowing blobs, a plain soft plate ----------------------- */
+.hero__halo { display: none; }
+.hero__figure { background: var(--sky-50); }
+:root[data-theme="dark"] .hero__figure { background: var(--surface); }
+
+/* ---- Hero illustration: no glow, flat colours ------------------------- */
+[fill="url(#pt-glow)"] { display: none; }
+[fill="url(#pt-avatar)"] { fill: var(--sky-400); }
+[stroke="url(#pt-rim)"] { stroke: var(--sky-500); }
+
+/* ---- Flat colour where there were gradients --------------------------- */
+.post__avatar { background: var(--sky-500); }
+.lesson { background: color-mix(in srgb, var(--violet-50) 70%, var(--surface)); }
+:root[data-theme="dark"] .lesson { background: var(--surface); }
+.meter__fill, :root[data-theme="dark"] .meter__fill { background: var(--accent); }
+.badge.is-earned .badge__art { background: var(--accent); box-shadow: none; }
+.streak__day.is-done .streak__pip { background: var(--accent); }
+.shield { background: var(--violet-500); }
+.breather__ring { background: var(--accent-soft); }
+.card { box-shadow: none; }
