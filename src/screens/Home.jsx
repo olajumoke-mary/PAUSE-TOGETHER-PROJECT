@@ -322,7 +322,7 @@ export default function Home() {
                       {m.text.length > 80 ? '…' : ''}
                     </b>
                   </span>
-                  <Icon name="chevron" size={18} />
+                  <Icon name="arrow" size={18} />
                 </a>
               ))}
             </div>
@@ -368,7 +368,7 @@ export default function Home() {
                     <Icon name="check" size={14} strokeWidth={2.6} /> Done
                   </span>
                 ) : (
-                  <Icon name="chevron" size={18} />
+                  <Icon name="arrow" size={18} />
                 )}
               </a>
             )
