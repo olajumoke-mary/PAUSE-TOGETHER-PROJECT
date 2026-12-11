@@ -7,10 +7,10 @@ import './styles/base.css'
 import './styles/components.css'
 import './styles/calm.css'
 
-// The Figtree font for the calm look.
+// The Inter font for the minimal look.
 const font = document.createElement('link')
 font.rel = 'stylesheet'
-font.href = 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap'
+font.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'
 document.head.appendChild(font)
 
 // First visit opens in light mode. Anyone can still switch to dark.
