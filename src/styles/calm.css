@@ -1,0 +1,199 @@
+/* =========================================================================
+   Pause Together — Minimal layer
+   White pages, one blue, dark crisp text. No glows, no gradients, no extra
+   colours: every supporting hue is folded into the blue ramp, so the whole
+   app reads as blue and white.
+   ========================================================================= */
+
+:root {
+  /* One blue: every supporting ramp points at the sky ramp. */
+  --lagoon-100: var(--sky-100);
+  --lagoon-200: var(--sky-200);
+  --lagoon-300: var(--sky-300);
+  --lagoon-400: var(--sky-500);
+  --lagoon-500: var(--sky-600);
+  --lagoon-600: var(--sky-700);
+  --amber-50: var(--sky-50);
+  --amber-100: var(--sky-100);
+  --amber-200: var(--sky-200);
+  --amber-300: var(--sky-300);
+  --amber-400: var(--sky-500);
+  --amber-500: var(--sky-600);
+  --amber-600: var(--sky-700);
+  --amber-700: var(--sky-800);
+  --coral-50: var(--sky-50);
+  --coral-100: var(--sky-100);
+  --coral-200: var(--sky-200);
+  --coral-300: var(--sky-300);
+  --coral-400: var(--sky-500);
+  --coral-500: var(--sky-700);
+  --coral-600: var(--sky-800);
+  --violet-50: var(--sky-50);
+  --violet-100: var(--sky-100);
+  --violet-200: var(--sky-200);
+  --violet-300: var(--sky-300);
+  --violet-400: var(--sky-500);
+  --violet-500: var(--sky-600);
+  --violet-600: var(--sky-700);
+
+  /* White page, high-contrast ink, solid hairlines. */
+  --bg: #ffffff;
+  --bg-tint: none;
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+  --surface-sunken: #f4f7fb;
+  --ink: #0b1526;
+  --ink-2: #2b3a4f;
+  --ink-3: #4f5f75;
+  --ink-4: #7f8ca0;
+  --line: #e4e9f0;
+  --line-strong: #cdd6e3;
+
+  --accent: var(--sky-600);
+  --accent-soft: #eef3fd;
+  --accent-soft-ink: var(--sky-700);
+  --focus: var(--sky-600);
+
+  --chat-bg: #f4f7fb;
+  --chat-bubble: #ffffff;
+  --chat-bubble-ink: #0b1526;
+  --chat-meta: #6b7a90;
+
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 14px;
+  --r-xl: 16px;
+  --r-2xl: 20px;
+
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 12px 32px -12px rgba(11, 21, 38, 0.18);
+  --shadow-glow: none;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-text: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --t-display: clamp(2.3rem, 1.6rem + 2.8vw, 3.5rem);
+  --t-h1: clamp(1.8rem, 1.4rem + 1.6vw, 2.5rem);
+  --t-h2: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0f17;
+  --bg-tint: none;
+  --surface: #121826;
+  --surface-2: #151c2b;
+  --surface-sunken: #0e131d;
+  --ink: #f3f6fb;
+  --ink-2: #cdd6e3;
+  --ink-3: #9eabbd;
+  --ink-4: #75839a;
+  --line: rgba(243, 246, 251, 0.1);
+  --line-strong: rgba(243, 246, 251, 0.2);
+  --accent: var(--sky-300);
+  --chat-bg: #0e131d;
+  --chat-bubble: #1a2232;
+  --shadow-glow: none;
+}
+
+/* ---- Type: tight, confident headings --------------------------------- */
+h1, h2, h3, .display { letter-spacing: -0.025em; font-weight: 700; }
+.eyebrow { color: var(--accent); letter-spacing: 0.08em; }
+
+/* ---- Buttons: flat solid blue ---------------------------------------- */
+.btn { border-radius: 10px; font-weight: 600; }
+.btn:hover:not(:disabled) { transform: none; box-shadow: none; }
+.btn--primary { --btn-bg: var(--accent); box-shadow: none; }
+.btn--primary:hover:not(:disabled) { --btn-bg: var(--sky-700); box-shadow: none; }
+:root[data-theme="dark"] .btn--primary { --btn-bg: var(--sky-300); }
+:root[data-theme="dark"] .btn--primary:hover:not(:disabled) { --btn-bg: var(--sky-200); }
+
+/* ---- Header: white, one hairline, underlined current tab -------------- */
+.topbar {
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+}
+.brand__mark { background: var(--accent); box-shadow: none; border-radius: 9px; }
+.navtabs { background: none; padding: 0; gap: 4px; box-shadow: none; border: 0; }
+.navtabs__link { border-radius: 0; padding: 10px 12px; font-size: var(--t-sm); font-weight: 500; color: var(--ink-3); }
+.navtabs__link:hover { background: none; color: var(--ink); }
+.navtabs__link[aria-current="page"] { background: none; box-shadow: inset 0 -2px 0 var(--accent); color: var(--ink); font-weight: 600; }
+.tabbar { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; border-top: 1px solid var(--line); box-shadow: none; }
+
+/* ---- Cards: white with a hairline, nothing else ----------------------- */
+.card { box-shadow: none; border: 1px solid var(--line); }
+.card--interactive:hover { box-shadow: none; transform: none; border-color: var(--accent); }
+.card--sunken { background: var(--surface-sunken); border-color: transparent; }
+
+/* ---- Tags instead of pills ------------------------------------------- */
+.chip { border-radius: 6px; font-weight: 600; }
+.chip--outline { background: none; }
+
+/* ---- Icon tiles: one quiet blue tint ---------------------------------- */
+.tile, [class*="tile--"] { background: var(--accent-soft); color: var(--accent-soft-ink); }
+
+/* ---- Hero: centred headline, a fan of real forwards below ------------ */
+.hero__halo { display: none; }
+.hero__grid { --t-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem); }
+.hero__grid { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: none !important; justify-items: center; text-align: center; row-gap: var(--s-8); }
+.hero__intro { max-width: 780px; align-items: center; }
+.hero__intro > .row { justify-content: center; }
+.hero__intro .display { margin-inline: auto; max-width: 15ch !important; line-height: 1.02; }
+.hero__intro .lead { margin-inline: auto; max-width: 54ch; }
+.hero__art, .hero__intro { grid-area: auto !important; width: 100%; }
+.hero__figure { background: none; border: 0; padding: 0; border-radius: 0; }
+
+.fan { position: relative; height: 400px; max-width: 820px; margin: 0 auto; text-align: left; }
+.fan__card {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  width: 290px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 30px 60px -30px rgba(11, 21, 38, 0.28), 0 2px 6px rgba(11, 21, 38, 0.04);
+}
+.fan__card--left { transform: translateX(-112%) rotate(-7deg); }
+.fan__card--right { transform: translateX(12%) rotate(7deg); }
+.fan__card--front { top: 0; width: 340px; z-index: 2; transform: translateX(-50%); border-color: var(--line-strong); }
+.fan__head { display: flex; align-items: center; gap: 10px; }
+.fan__avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-soft-ink); font-weight: 700; flex: none; }
+.fan__who { display: grid; line-height: 1.25; min-width: 0; }
+.fan__who b { font-size: 0.95rem; color: var(--ink); }
+.fan__who small { font-size: 0.78rem; color: var(--ink-3); }
+.fan__platform { margin-left: auto; color: var(--ink-4); flex: none; }
+.fan__fwd { display: flex; align-items: center; gap: 6px; margin: 14px 0 6px; font-size: 0.78rem; font-style: italic; color: var(--ink-3); }
+.fan__text { font-size: 0.95rem; line-height: 1.5; color: var(--ink); }
+.fan__tag { display: inline-block; margin-top: 12px; padding: 4px 8px; border-radius: 6px; background: var(--surface-sunken); color: var(--ink-2); font-size: 0.78rem; font-weight: 600; }
+.fan__checks { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 16px; padding: 12px 0; border-block: 1px solid var(--line); }
+.fan__checks span { display: grid; gap: 2px; }
+.fan__checks span + span { padding-left: 12px; border-left: 1px solid var(--line); }
+.fan__checks small { font-size: 0.72rem; color: var(--ink-3); }
+.fan__checks b { font-size: 0.95rem; color: var(--ink); }
+.fan__pause { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; height: 44px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; font-size: 0.92rem; }
+:root[data-theme="dark"] .fan__pause { color: var(--accent-ink); }
+.card .fan { display: none; }
+
+@media (max-width: 640px) {
+  .fan { height: 430px; }
+  .fan__card { width: 230px; top: 70px; padding: 14px; }
+  .fan__card--left { transform: translateX(-104%) rotate(-7deg); }
+  .fan__card--right { transform: translateX(4%) rotate(7deg); }
+  .fan__card--front { width: min(320px, 88vw); top: 0; }
+}
+
+/* ---- Flat colour where there were gradients -------------------------- */
+.post__avatar, .avatar { background: var(--accent) !important; }
+.post__body { background-image: none; }
+.lesson, :root[data-theme="dark"] .lesson { background: var(--surface-sunken); }
+.meter__fill, :root[data-theme="dark"] .meter__fill { background: var(--accent); }
+.badge.is-earned .badge__art { background: var(--accent); box-shadow: none; }
+.streak__day.is-done .streak__pip { background: var(--accent); }
+.shield { background: var(--accent); }
+.breather__ring { background: var(--accent-soft); }
