@@ -6,6 +6,8 @@
    not photographs, and the app says so wherever they appear.
    ========================================================================= */
 
+import HeroFan from './HeroFan.jsx'
+
 const wrap = { display: 'block', width: '100%', height: 'auto' }
 
 /* ------------------------------------------------- Scene: crowd at a rally */
@@ -378,7 +380,7 @@ function PauseTogether() {
 const SCENES = {
   'crowd-rally': CrowdRally,
   'flood-bridge': FloodBridge,
-  'pause-together': PauseTogether,
+  'pause-together': HeroFan,
 }
 
 export default function Illustration({ name, className = '' }) {
